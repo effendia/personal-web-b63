@@ -1,11 +1,11 @@
 import express from "express"
-import  router from "./routes/product"
+import authRoute from "./routes/auth"
 
 const app = express()
 app.use(express.json())
 
-app.use('/api/v1', router)
-
-app.listen(process.env.PORT, () =>{
+app.use('/auth', authRoute)
+const PORT = process.env.PORT || 3000
+app.listen(PORT, () =>{
     console.log("server is running")
 })
